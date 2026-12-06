@@ -8,6 +8,11 @@ updates:
       minor-e-patch:
         update-types: [minor, patch]
     open-pull-requests-limit: 5
+    ignore:
+      # TypeScript 7 ainda não é suportado pelo typescript-eslint (PR #1 fechado).
+      # Remover esta regra quando o ecossistema suportar a nova versão principal.
+      - dependency-name: typescript
+        update-types: ['version-update:semver-major']
 
   - package-ecosystem: github-actions
     directory: /

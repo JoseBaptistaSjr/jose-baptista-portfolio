@@ -47,9 +47,18 @@
 - Headers de segurança no `vercel.json` (CSP restrita, HSTS, anti-iframe, `nosniff`,
   `Referrer-Policy`, `Permissions-Policy`), com teste.
 - CI no GitHub Actions (lint, testes, build, checagem de inline contra a CSP) e Dependabot.
-- Pendentes, com José: apagar o repositório `jose-baptista-portfolio-deploy`; avaliar os segredos
-  antigos no histórico do `zeh-ofertas-hub` (senha de admin e `JWT_SECRET` padrão, já corrigidos
-  no código); ativar secret scanning, push protection e Dependabot alerts nos repositórios públicos.
+- Secret scanning, push protection e Dependabot alerts ativos nos seis repositórios públicos
+  (conferido em 2026-12-06); nenhum alerta de segredo. Dependabot security updates ativo no hub,
+  lfg-volley-backend, lfg-volley-mobile e zeh-ofertas-hub.
+- PR #1 (TypeScript 7) fechado: o `typescript-eslint` ainda não suporta a nova versão. Versões
+  principais do TypeScript são ignoradas no `dependabot.yml` até lá.
+- Pendentes, com José:
+  - apagar o repositório `jose-baptista-portfolio-deploy`;
+  - segredos antigos no histórico do `zeh-ofertas-hub` (senha de admin e `JWT_SECRET` padrão, que o
+    secret scanning não reconhece): trocar ou revogar se tiverem sido usados de verdade;
+  - corrigir as dependências com alertas, em sessões de cada repositório: primeiro o
+    PortAgenteControle (`fastify` e `fast-uri`, em uso real), depois os demais (há PRs do
+    Dependabot abertos).
 
 ### Visual (2026-12-06)
 

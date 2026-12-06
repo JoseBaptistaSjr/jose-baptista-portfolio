@@ -36,7 +36,9 @@ Todo o conteúdo fica em [`src/data/projects.ts`](src/data/projects.ts); nenhum 
    `visibility`, `status`, `stack`, `problem`, `solution`, `highlights` e, opcionalmente, `quality`,
    `media`, `links` e `featured`.
 2. Coloque imagens e vídeos em `public/projects/<slug>/` e referencie-os em `media` como
-   `/projects/<slug>/arquivo.png`, sempre com `alt` descritivo. **Só dados fictícios.**
+   `/projects/<slug>/arquivo.png`, sempre com `alt` descritivo e `width`/`height` originais. A
+   galeria usa a proporção: tela de computador ocupa a largura toda, documento ocupa metade e tela de
+   celular, um terço. **Só dados fictícios.**
 3. `featured: true` coloca o projeto no topo da home; dentro de cada grupo vale a ordem do arquivo.
 4. Rode `npm test`: os testes verificam slugs únicos, `alt` em toda mídia e as regras de projeto
    privado.

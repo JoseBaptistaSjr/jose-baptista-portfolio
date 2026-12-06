@@ -96,6 +96,17 @@ describe('página de projeto', () => {
     });
   });
 
+  it.each(projects.filter((p) => p.media?.length).map((p) => [p.slug, p] as const))(
+    '%s mostra a galeria com todas as imagens e seus textos alternativos',
+    (_slug, project) => {
+      renderRoute(`/projetos/${project.slug}`);
+      expect(screen.getByRole('heading', { name: 'Galeria' })).toBeInTheDocument();
+      for (const m of project.media ?? []) {
+        expect(screen.getByAltText(m.alt)).toHaveAttribute('src', m.src);
+      }
+    },
+  );
+
   it('tem botão "voltar aos projetos"', () => {
     renderCaseStudy(openWithLinks);
     expect(screen.getAllByRole('link', { name: /Voltar aos projetos/ }).length).toBeGreaterThan(0);

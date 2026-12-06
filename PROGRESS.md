@@ -29,6 +29,15 @@
   na `main`). Rotas diretas e 404 conferidas por HTTP.
 - LinkedIn e e-mail preenchidos em `profile.ts`; o vôlei se chama "Falta 1".
 
+### Fase 2 — mídia (2026-12-06, parcial)
+
+- Prints copiados dos repositórios públicos (só dados fictícios ou ofertas públicas do app):
+  Controle de Diárias (6: painel, apuração, cadastro, recibo, folha de ponto, relatório), Falta 1
+  (5 telas do app) e Zeh Ofertas (4 telas do app).
+- Galeria com layout por proporção e imagem ampliável em nova aba; testes de arquivo existente e de
+  renderização.
+- Falta: vídeos curtos e mídia do Pedidos por Obra (com a demo, Fase 4).
+
 ### Visual (2026-12-06)
 
 - Visual retrô "impresso" aprovado por José: papel off-white, preto e laranja, cantos retos, bordas
@@ -55,11 +64,10 @@
 - `src/data/profile.ts`: revisão do resumo de 2 linhas (LinkedIn e e-mail já preenchidos).
 - `src/data/projects.ts`: ordem dos projetos e destaques (hoje: Pedidos por Obra e Controle de Diárias
   em destaque). O vôlei se chama "Falta 1" (decidido).
-- Fichas: hospedagem do Pedidos por Obra; prints do app do Zeh (mostram ofertas reais de afiliado).
+- Fichas: hospedagem do Pedidos por Obra.
 
 ### Próximos passos
 
-- **Fase 2:** vídeos de 30–60 s e prints com dados fictícios em `public/projects/<slug>/`,
-  preenchendo `media`; completar os `TODO(José)`.
+- **Fase 2 (restante):** vídeos de 30–60 s e mídia do Pedidos por Obra, preenchendo `media`.
 - **Fase 3 (restante, com José):** atualizar LinkedIn e currículo com o link.
 - **Fase 4:** demo do Pedidos por Obra no `pedidos-obra-api` (seção 10 da spec) e `links.demo`.

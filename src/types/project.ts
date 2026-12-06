@@ -8,6 +8,9 @@ export interface ProjectMedia {
   src: string;
   /** Obrigatório e não vazio (verificado em teste). */
   alt: string;
+  /** Dimensões originais em pixels: evitam saltos no carregamento e definem o layout da galeria. */
+  width: number;
+  height: number;
 }
 
 /**

@@ -1,3 +1,5 @@
+import { existsSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import type { Project } from '../types/project';
 import { projects, sortProjects } from './projects';
@@ -23,6 +25,17 @@ describe('dados dos projetos', () => {
   it('nenhum projeto private aponta para github.com', () => {
     for (const p of projects.filter((p) => p.visibility === 'private')) {
       expect(JSON.stringify(p)).not.toMatch(/github\.com/i);
+    }
+  });
+
+  it('toda mídia aponta para um arquivo existente em public/projects/<slug>/', () => {
+    for (const p of projects) {
+      for (const m of p.media ?? []) {
+        expect(m.src.startsWith(`/projects/${p.slug}/`), m.src).toBe(true);
+        expect(existsSync(resolve('public', `.${m.src}`)), m.src).toBe(true);
+        expect(m.width).toBeGreaterThan(0);
+        expect(m.height).toBeGreaterThan(0);
+      }
     }
   });
 

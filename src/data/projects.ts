@@ -70,7 +70,50 @@ export const projects: Project[] = [
       'Backup cifrado restaurado de verdade no CI a cada PR, com os dados comparados tabela por tabela.',
       'Um PR por mudança, CHANGELOG e registro de retrabalhos com o que impede cada erro de voltar.',
     ],
-    media: [],
+    media: [
+      {
+        type: 'image',
+        src: '/projects/controle-diarias/painel.png',
+        width: 1440,
+        height: 1000,
+        alt: 'Painel da empresa: a quinzena em apuração com os dias úteis até poder fechar, o que pede atenção antes de fechar e as obras em cartões com a presença de cada dia.',
+      },
+      {
+        type: 'image',
+        src: '/projects/controle-diarias/apuracao.png',
+        width: 1440,
+        height: 1000,
+        alt: 'Apuração de uma obra numa quinzena em aberto: os números da obra no topo, a grade de dias com as exceções em destaque e a coluna lateral com quem pede atenção e os adiantamentos.',
+      },
+      {
+        type: 'image',
+        src: '/projects/controle-diarias/cadastro.png',
+        width: 1440,
+        height: 1000,
+        alt: 'Cadastro de uma obra: os dados dela e, embaixo, quem trabalha nela, com admissão, saída, função, vínculo e remuneração, além do formulário de transferência para outra obra.',
+      },
+      {
+        type: 'image',
+        src: '/projects/controle-diarias/recibo.png',
+        width: 900,
+        height: 1273,
+        alt: 'Recibos da obra em PDF, três por folha, com o valor em destaque e cada parcela escrita por extenso.',
+      },
+      {
+        type: 'image',
+        src: '/projects/controle-diarias/folha.png',
+        width: 900,
+        height: 1273,
+        alt: 'Folha de ponto semanal em PDF, com um bloco por pessoa e uma célula por dia para assinar.',
+      },
+      {
+        type: 'image',
+        src: '/projects/controle-diarias/relatorio.png',
+        width: 900,
+        height: 1273,
+        alt: 'Relatório de fechamento em PDF: o resumo da quinzena, uma tabela por obra e o quadro de atenção com o motivo de cada pessoa.',
+      },
+    ],
     links: {
       repo: [
         { label: 'Repositório', url: 'https://github.com/JoseBaptistaSjr/PortAgenteControle' },
@@ -111,7 +154,43 @@ export const projects: Project[] = [
       'CI com lint, typecheck, testes, e2e, build Docker e bundle Android de produção.',
       'Desenvolvimento guiado por spec com Claude Code, decisões registradas antes da implementação e um PR por etapa.',
     ],
-    media: [],
+    media: [
+      {
+        type: 'image',
+        src: '/projects/volei/home.jpg',
+        width: 610,
+        height: 1356,
+        alt: 'Tela inicial: partidas próximas com filtros de nível e raio.',
+      },
+      {
+        type: 'image',
+        src: '/projects/volei/match.jpg',
+        width: 610,
+        height: 1356,
+        alt: 'Detalhe da partida com chave Pix, grupo do WhatsApp e jogadores confirmados.',
+      },
+      {
+        type: 'image',
+        src: '/projects/volei/create.jpg',
+        width: 610,
+        height: 1356,
+        alt: 'Formulário de criação de partida.',
+      },
+      {
+        type: 'image',
+        src: '/projects/volei/my-matches.jpg',
+        width: 610,
+        height: 1356,
+        alt: 'Minhas partidas: as que organizo e as de que participo.',
+      },
+      {
+        type: 'image',
+        src: '/projects/volei/profile.jpg',
+        width: 610,
+        height: 1356,
+        alt: 'Perfil do jogador com estatísticas.',
+      },
+    ],
     links: {
       repo: [
         { label: 'API', url: 'https://github.com/JoseBaptistaSjr/lfg-volley-backend' },
@@ -153,7 +232,36 @@ export const projects: Project[] = [
       'App: 28 testes cobrindo autenticação e favoritos, incluindo cenários de falha.',
       'Migrations SQL manuais e idempotentes, cada uma com rollback; branch por mudança e conventional commits.',
     ],
-    media: [],
+    media: [
+      {
+        type: 'image',
+        src: '/projects/zeh-ofertas/home.jpg',
+        width: 610,
+        height: 1356,
+        alt: 'Tela inicial do app com carrossel de destaques, filtros por categoria e ofertas.',
+      },
+      {
+        type: 'image',
+        src: '/projects/zeh-ofertas/detail.jpg',
+        width: 610,
+        height: 1356,
+        alt: 'Detalhe de uma oferta.',
+      },
+      {
+        type: 'image',
+        src: '/projects/zeh-ofertas/dark.jpg',
+        width: 610,
+        height: 1356,
+        alt: 'Tela inicial no modo escuro.',
+      },
+      {
+        type: 'image',
+        src: '/projects/zeh-ofertas/wishlist.jpg',
+        width: 610,
+        height: 1356,
+        alt: 'Favoritos no modo escuro.',
+      },
+    ],
     links: {
       repo: [
         { label: 'Backend', url: 'https://github.com/JoseBaptistaSjr/zeh-ofertas-hub' },

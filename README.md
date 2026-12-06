@@ -70,6 +70,15 @@ public/projects/ mídia de cada projeto
 vercel.json      rewrite de SPA para index.html
 ```
 
+## Segurança
+
+- **Headers** em `vercel.json`: CSP restrita ao próprio domínio (sem script ou estilo inline, sem
+  `eval`, sem ser embutido em iframe), HSTS, `nosniff`, `Referrer-Policy` e `Permissions-Policy`.
+  Consequência: **nada de script, fonte ou imagem de outro domínio** sem ajustar a CSP.
+- **CI** (`.github/workflows/ci.yml`): lint, testes e build a cada push e PR, com actions fixadas por
+  SHA e permissão só de leitura.
+- **Dependabot** (`.github/dependabot.yml`): atualizações semanais de npm e GitHub Actions.
+
 ## Deploy
 
 Vercel, plano gratuito. O `vercel.json` reescreve todas as rotas para `index.html`, para que

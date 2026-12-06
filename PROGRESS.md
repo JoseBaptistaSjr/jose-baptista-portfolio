@@ -41,6 +41,16 @@
   renderização.
 - Falta: vídeos curtos e mídia do Pedidos por Obra (com a demo, Fase 4).
 
+### Segurança (2026-12-06)
+
+- 2FA ativo no GitHub e na Vercel (confirmado por José).
+- Headers de segurança no `vercel.json` (CSP restrita, HSTS, anti-iframe, `nosniff`,
+  `Referrer-Policy`, `Permissions-Policy`), com teste.
+- CI no GitHub Actions (lint, testes, build, checagem de inline contra a CSP) e Dependabot.
+- Pendentes, com José: apagar o repositório `jose-baptista-portfolio-deploy`; avaliar os segredos
+  antigos no histórico do `zeh-ofertas-hub` (senha de admin e `JWT_SECRET` padrão, já corrigidos
+  no código); ativar secret scanning, push protection e Dependabot alerts nos repositórios públicos.
+
 ### Visual (2026-12-06)
 
 - Visual retrô "impresso" aprovado por José: papel off-white, preto e laranja, cantos retos, bordas

@@ -25,8 +25,11 @@
 
 - Repositório público: https://github.com/JoseBaptistaSjr/jose-baptista-portfolio (spec e fichas
   ficam fora, no `.gitignore`).
-- Site: https://jose-baptista-portfolio-deploy.vercel.app (Vercel, deploy automático a cada push
+- Site: https://jose-baptista-portfolio.vercel.app (Vercel, deploy automático a cada push
   na `main`). Rotas diretas e 404 conferidas por HTTP.
+- O primeiro projeto na Vercel tinha sido ligado a uma cópia privada (`jose-baptista-portfolio-deploy`)
+  e não recebia os pushes. Foi recriado, importando o repositório certo, e agora publica em
+  `jose-baptista-portfolio.vercel.app`.
 - LinkedIn e e-mail preenchidos em `profile.ts`; o vôlei se chama "Falta 1".
 
 ### Fase 2 — mídia (2026-12-06, parcial)

@@ -21,6 +21,14 @@
   - `vercel.json` com rewrite de SPA; `README.md`.
   - Todos os critérios de aceite da seção 7 da spec cobertos por testes.
 
+### Fase 3 — publicado (2026-12-06)
+
+- Repositório público: https://github.com/JoseBaptistaSjr/jose-baptista-portfolio (spec e fichas
+  ficam fora, no `.gitignore`).
+- Site: https://jose-baptista-portfolio-deploy.vercel.app (Vercel, deploy automático a cada push
+  na `main`). Rotas diretas e 404 conferidas por HTTP.
+- LinkedIn e e-mail preenchidos em `profile.ts`; o vôlei se chama "Falta 1".
+
 ### Visual (2026-12-06)
 
 - Visual retrô "impresso" aprovado por José: papel off-white, preto e laranja, cantos retos, bordas
@@ -48,11 +56,10 @@
 - `src/data/projects.ts`: ordem dos projetos e destaques (hoje: Pedidos por Obra e agente-controle
   em destaque). O vôlei se chama "Falta 1" (decidido).
 - Fichas: hospedagem do Pedidos por Obra; prints do app do Zeh (mostram ofertas reais de afiliado).
-- Nome do repositório/subdomínio (sugestão da spec: `jose-baptista-portfolio`).
 
 ### Próximos passos
 
 - **Fase 2:** vídeos de 30–60 s e prints com dados fictícios em `public/projects/<slug>/`,
   preenchendo `media`; completar os `TODO(José)`.
-- **Fase 3:** criar o repositório no GitHub, conectar na Vercel, publicar.
+- **Fase 3 (restante, com José):** atualizar LinkedIn e currículo com o link.
 - **Fase 4:** demo do Pedidos por Obra no `pedidos-obra-api` (seção 10 da spec) e `links.demo`.

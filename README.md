@@ -4,6 +4,8 @@ Hub com todos os meus projetos: um card por projeto na home e uma página de est
 `/projetos/:slug`. Site 100% estático (Vite + React + TypeScript + Tailwind), sem backend, publicado
 na Vercel.
 
+**No ar:** https://jose-baptista-portfolio-deploy.vercel.app
+
 ## Como rodar
 
 Requer Node 24 (`.nvmrc`).

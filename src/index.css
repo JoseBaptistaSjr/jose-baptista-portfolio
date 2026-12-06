@@ -1,0 +1,33 @@
+@import 'tailwindcss';
+
+/* Paleta: preto, branco (papel) e laranja. */
+@theme {
+  --color-ink: #111111;
+  --color-paper: #faf6ef;
+  --color-brand: #ff5a00; /* só como fundo, com texto preto (contraste 6,7:1) */
+  --color-brand-dark: #b33f00; /* para texto sobre papel (contraste 5,4:1) */
+  --color-muted: #3f3a35;
+  --font-mono:
+    ui-monospace, 'SFMono-Regular', 'Cascadia Mono', 'Roboto Mono', Menlo, Consolas, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+}
+
+/* Retícula de pontos, como papel impresso. */
+.bg-dots {
+  background-image: radial-gradient(rgb(17 17 17 / 0.12) 1px, transparent 1px);
+  background-size: 14px 14px;
+}

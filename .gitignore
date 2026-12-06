@@ -1,0 +1,11 @@
+node_modules
+dist
+coverage
+*.tsbuildinfo
+.vercel
+.env*
+.claude/settings.local.json
+
+# Documentos internos: ficam só na máquina local (contêm material de repositório privado)
+PORTFOLIO-HUB-SPEC.md
+content/

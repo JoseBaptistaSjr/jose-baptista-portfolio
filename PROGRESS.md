@@ -1,0 +1,58 @@
+# Progresso
+
+> A spec (`PORTFOLIO-HUB-SPEC.md`) e as fichas (`content/fichas/`) ficam só na máquina local,
+> fora do git, porque contêm material de um repositório privado.
+
+## Estado em 2026-12-05 — Fase 1 concluída
+
+`npm test` (28 testes), `npm run lint` e `npm run build` passando com Node 24.
+
+### Feito
+
+- **Fase 0:** fichas em `content/fichas/` (pedidos-por-obra, agente-controle, volei, zeh-ofertas),
+  revisadas por José; decisões registradas em `content/fichas/_decisoes.md`.
+- **Fase 1:**
+  - Setup Vite 8 + React 19 + TypeScript 6 + Tailwind 4 + React Router 8 + Vitest 5 + ESLint 10 +
+    Prettier; `.nvmrc` = 24.
+  - Modelo de dados com união discriminada: `PrivateProject` proíbe `links.repo` por tipo.
+  - Home (hero, cards com destaque primeiro, contato), estudo de caso por projeto, 404.
+  - `<title>` e meta description por página; skip link, foco visível, links externos anunciados.
+  - `projects.ts` preenchido a partir das fichas.
+  - `vercel.json` com rewrite de SPA; `README.md`.
+  - Todos os critérios de aceite da seção 7 da spec cobertos por testes.
+
+### Visual (2026-12-06)
+
+- Visual retrô "impresso" aprovado por José: papel off-white, preto e laranja, cantos retos, bordas
+  grossas, sombra dura, títulos em caixa alta e rótulos monoespaçados numerados.
+- As cores e fontes ficam em `@theme` no `src/index.css`, e as classes compartilhadas em
+  `src/components/styles.ts`.
+- O laranja vivo é usado só como fundo com texto preto; para texto laranja, usa-se `brand-dark`
+  (contraste AA).
+
+### Diferenças em relação à spec
+
+- `links.repo` virou uma lista `{ label, url }[]` (vôlei e Zeh Ofertas têm dois repositórios cada).
+- Os links do projeto ficam na seção "Links", depois da galeria, na ordem da spec.
+- O GitHub do perfil aparece só na home (hero e contato), não no cabeçalho nem no rodapé, para que a
+  página de um projeto privado não tenha nenhum link para github.com.
+- Dependências além das listadas na seção 2, todas de tooling dos itens já escolhidos:
+  `@vitejs/plugin-react`, `@tailwindcss/vite`, `jsdom`, `@testing-library/dom`,
+  `@testing-library/jest-dom`, `@eslint/js`, `typescript-eslint`, `eslint-plugin-react-hooks`,
+  `eslint-plugin-react-refresh`, `eslint-config-prettier`, `globals`, `@types/*`. Nenhuma
+  dependência de runtime além de `react`, `react-dom` e `react-router`.
+
+### Pendente (`TODO(José)`)
+
+- `src/data/profile.ts`: revisão do resumo de 2 linhas (LinkedIn e e-mail já preenchidos).
+- `src/data/projects.ts`: ordem dos projetos e destaques (hoje: Pedidos por Obra e agente-controle
+  em destaque). O vôlei se chama "Falta 1" (decidido).
+- Fichas: hospedagem do Pedidos por Obra; prints do app do Zeh (mostram ofertas reais de afiliado).
+- Nome do repositório/subdomínio (sugestão da spec: `jose-baptista-portfolio`).
+
+### Próximos passos
+
+- **Fase 2:** vídeos de 30–60 s e prints com dados fictícios em `public/projects/<slug>/`,
+  preenchendo `media`; completar os `TODO(José)`.
+- **Fase 3:** criar o repositório no GitHub, conectar na Vercel, publicar.
+- **Fase 4:** demo do Pedidos por Obra no `pedidos-obra-api` (seção 10 da spec) e `links.demo`.

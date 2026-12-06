@@ -9,7 +9,7 @@
 
 ### Feito
 
-- **Fase 0:** fichas em `content/fichas/` (pedidos-por-obra, agente-controle, volei, zeh-ofertas),
+- **Fase 0:** fichas em `content/fichas/` (pedidos-por-obra, agente-controle → hoje `controle-diarias`, volei, zeh-ofertas),
   revisadas por José; decisões registradas em `content/fichas/_decisoes.md`.
 - **Fase 1:**
   - Setup Vite 8 + React 19 + TypeScript 6 + Tailwind 4 + React Router 8 + Vitest 5 + ESLint 10 +
@@ -53,7 +53,7 @@
 ### Pendente (`TODO(José)`)
 
 - `src/data/profile.ts`: revisão do resumo de 2 linhas (LinkedIn e e-mail já preenchidos).
-- `src/data/projects.ts`: ordem dos projetos e destaques (hoje: Pedidos por Obra e agente-controle
+- `src/data/projects.ts`: ordem dos projetos e destaques (hoje: Pedidos por Obra e Controle de Diárias
   em destaque). O vôlei se chama "Falta 1" (decidido).
 - Fichas: hospedagem do Pedidos por Obra; prints do app do Zeh (mostram ofertas reais de afiliado).
 

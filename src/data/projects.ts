@@ -46,8 +46,8 @@ export const projects: Project[] = [
     links: {},
   },
   {
-    slug: 'agente-controle',
-    name: 'Agente de Controle de Presença',
+    slug: 'controle-diarias',
+    name: 'Controle de Diárias',
     tagline: 'Presença e apuração de diárias de obra, com recibo em PDF, em uso real.',
     visibility: 'open',
     status: 'produção',

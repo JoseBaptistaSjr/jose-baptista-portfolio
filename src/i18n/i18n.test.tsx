@@ -30,6 +30,7 @@ describe('localizedPaths', () => {
     ['/projetos/volei', { pt: '/projetos/volei', en: '/en/projects/volei' }],
     ['/en/projects/volei', { pt: '/projetos/volei', en: '/en/projects/volei' }],
     ['/qualquer/coisa', { pt: '/', en: '/en' }],
+    ['/projetos/slug-que-nao-existe', { pt: '/', en: '/en' }],
   ])('%s', (pathname, expected) => {
     expect(localizedPaths(pathname)).toEqual(expected);
   });

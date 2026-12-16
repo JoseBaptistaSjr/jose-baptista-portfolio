@@ -29,9 +29,14 @@ jobs:
       - run: npm run lint
       - run: npm test
       - run: npm run build
+      - name: Páginas pré-renderizadas com conteúdo
+        run: |
+          grep -q 'Pedidos por Obra' dist/projetos/pedidos-por-obra/index.html
+          grep -q 'Technical highlights' dist/en/projects/volei/index.html
+          test -f dist/404.html && test -f dist/en/404.html && test -f dist/sitemap.xml
       - name: Sem script ou estilo inline no HTML (exigência da CSP)
         run: |
-          if grep -nE '<script>|<script [^>]*>[^<]|<style|style="' dist/index.html; then
-            echo "dist/index.html tem conteúdo inline, que a CSP do vercel.json bloqueia." >&2
+          if grep -rnE --include='*.html' '<script>|<script [^>]*>[^<]|<style|style="' dist; then
+            echo "Há HTML com conteúdo inline, que a CSP do vercel.json bloqueia." >&2
             exit 1
           fi

@@ -21,7 +21,19 @@
   - `vercel.json` com rewrite de SPA; `README.md`.
   - Todos os critérios de aceite da seção 7 da spec cobertos por testes.
 
-### Versão em inglês (2026-12-16, branch `feat/versao-em-ingles`)
+### Pré-renderização (2026-12-16, branch `feat/pre-renderizacao`)
+
+Item 2 da revisão. `npm test` (92 testes), `npm run lint` e `npm run build` passando.
+
+- Build SSR de `src/entry-server.tsx` + `scripts/prerender.ts` (Node 24 roda TypeScript direto):
+  12 páginas em `dist/` com conteúdo, título, descrição, `lang`, canonical e `hreflang` no HTML.
+  Nenhuma dependência nova.
+- `main.tsx` usa `hydrateRoot` quando o HTML vem pronto; teste hidrata cada página (e endereços de 404) e falha se houver divergência.
+- `vercel.json`: o rewrite para `index.html` virou o 404 de cada idioma (`noindex`).
+- `sitemap.xml` (gerado com as duas versões de cada página) e `robots.txt`.
+- CI confere o conteúdo das páginas geradas e a ausência de inline em todo `dist/**/*.html`.
+
+### Versão em inglês (2026-12-16, PR #3, publicado)
 
 Item 1 da revisão `portfolio-melhorias.pdf`. `npm test` (67 testes), `npm run lint` e
 `npm run build` passando.
@@ -111,8 +123,7 @@ Item 1 da revisão `portfolio-melhorias.pdf`. `npm test` (67 testes), `npm run l
 
 ### Próximos passos
 
-- **Revisão de 15/12 (`portfolio-melhorias.pdf`):** item 2, pré-renderização (próximo PR), e
-  item 3, Open Graph.
+- **Revisão de 15/12 (`portfolio-melhorias.pdf`):** item 3, Open Graph (próximo).
 - **Fase 2 (restante):** vídeos de 30–60 s e mídia do Pedidos por Obra, preenchendo `media`.
 - **Fase 3 (restante, com José):** atualizar LinkedIn e currículo com o link.
 - **Fase 4:** demo do Pedidos por Obra no `pedidos-obra-api` (seção 10 da spec) e `links.demo`.

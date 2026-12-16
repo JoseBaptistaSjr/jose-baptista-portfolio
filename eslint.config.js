@@ -6,7 +6,7 @@ import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
-  { ignores: ['dist', 'coverage'] },
+  { ignores: ['dist', 'dist-server', 'coverage'] },
   {
     files: ['**/*.{ts,tsx}'],
     extends: [
@@ -19,6 +19,10 @@ export default tseslint.config(
       ecmaVersion: 2023,
       globals: globals.browser,
     },
+  },
+  {
+    files: ['scripts/**/*.ts'],
+    languageOptions: { globals: globals.node },
   },
   {
     files: ['**/*.test.{ts,tsx}', 'src/test/**'],

@@ -1,5 +1,8 @@
 {
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }],
+  "rewrites": [
+    { "source": "/en/(.*)", "destination": "/en/404.html" },
+    { "source": "/(.*)", "destination": "/404.html" }
+  ],
   "headers": [
     {
       "source": "/(.*)",

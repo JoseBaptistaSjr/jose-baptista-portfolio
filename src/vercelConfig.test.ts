@@ -14,8 +14,11 @@ const headers = new Map(
 );
 
 describe('vercel.json', () => {
-  it('reescreve as rotas da SPA para index.html', () => {
-    expect(config.rewrites).toContainEqual({ source: '/(.*)', destination: '/index.html' });
+  it('serve o 404 pré-renderizado de cada idioma para endereços sem arquivo', () => {
+    expect(config.rewrites).toEqual([
+      { source: '/en/(.*)', destination: '/en/404.html' },
+      { source: '/(.*)', destination: '/404.html' },
+    ]);
   });
 
   it('envia os headers de segurança em todas as rotas', () => {

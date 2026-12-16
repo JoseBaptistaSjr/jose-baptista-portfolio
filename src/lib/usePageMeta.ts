@@ -1,7 +1,7 @@
-import { useEffect } from 'react';
+import { useContext, useEffect } from 'react';
 import { useLocale } from '../i18n/locale';
-import { siteUrl, type LocalizedPaths } from '../i18n/paths';
-import { htmlLang } from '../i18n/ui';
+import type { LocalizedPaths } from '../i18n/paths';
+import { buildHead, HeadContext, type HeadLink } from './head';
 
 function upsertMeta(name: string, content: string) {
   let meta = document.querySelector<HTMLMetaElement>(`meta[name="${name}"]`);
@@ -13,8 +13,8 @@ function upsertMeta(name: string, content: string) {
   meta.content = content;
 }
 
-/** Remove os links de idioma da página anterior e cria os da atual. */
-function replaceLangLinks(links: { rel: string; hreflang?: string; href: string }[]) {
+/** Remove os links de idioma da página anterior (inclusive os do HTML pré-renderizado) e cria os da atual. */
+function replaceLangLinks(links: readonly HeadLink[]) {
   for (const el of document.head.querySelectorAll('link[data-page-meta]')) el.remove();
   for (const { rel, hreflang, href } of links) {
     const link = document.createElement('link');
@@ -27,30 +27,24 @@ function replaceLangLinks(links: { rel: string; hreflang?: string; href: string 
 }
 
 /**
- * Define `<title>`, a meta description e `<html lang>` da página atual.
- * Com `paths` (os endereços da página nos dois idiomas), também escreve o canonical e os
- * `hreflang`; sem eles (ex.: 404), remove os da página anterior.
+ * Define `<title>`, a meta description, `<html lang>`, canonical e `hreflang` da página atual.
+ * Na pré-renderização, entrega o mesmo `<head>` ao coletor; no navegador, aplica-o a cada navegação.
  */
 export function usePageMeta(title: string, description: string, paths?: LocalizedPaths): void {
   const locale = useLocale();
+  const collector = useContext(HeadContext);
+  collector?.(buildHead(title, description, locale, paths));
+
   const pt = paths?.pt;
   const en = paths?.en;
-
   useEffect(() => {
-    document.title = title;
-    document.documentElement.lang = htmlLang[locale];
-    upsertMeta('description', description);
-
-    if (pt === undefined || en === undefined) {
-      replaceLangLinks([]);
-      return;
-    }
-    const own = locale === 'pt' ? pt : en;
-    replaceLangLinks([
-      { rel: 'canonical', href: siteUrl + own },
-      { rel: 'alternate', hreflang: htmlLang.pt, href: siteUrl + pt },
-      { rel: 'alternate', hreflang: htmlLang.en, href: siteUrl + en },
-      { rel: 'alternate', hreflang: 'x-default', href: siteUrl + pt },
-    ]);
+    const both = pt !== undefined && en !== undefined ? { pt, en } : undefined;
+    const head = buildHead(title, description, locale, both);
+    document.title = head.title;
+    document.documentElement.lang = head.lang;
+    upsertMeta('description', head.description);
+    if (head.noindex) upsertMeta('robots', 'noindex');
+    else document.querySelector('meta[name="robots"]')?.remove();
+    replaceLangLinks(head.links);
   }, [title, description, locale, pt, en]);
 }

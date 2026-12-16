@@ -2,7 +2,8 @@
 
 Hub com todos os meus projetos: um card por projeto na home e uma página de estudo de caso em
 `/projetos/:slug`, também em inglês em `/en` e `/en/projects/:slug`. Site 100% estático (Vite + React + TypeScript + Tailwind), sem backend, publicado
-na Vercel.
+na Vercel. Cada página é pré-renderizada no build: o HTML já chega com o conteúdo, para robôs,
+ferramentas de triagem e prévias de link.
 
 **No ar:** https://jose-baptista-portfolio.vercel.app
 
@@ -21,7 +22,7 @@ npm run dev        # http://localhost:5173
 ```bash
 npm test           # Vitest + Testing Library
 npm run lint       # ESLint + Prettier (--check)
-npm run build      # typecheck + build de produção em dist/
+npm run build      # typecheck, build e pré-renderização de cada página em dist/
 npm run format     # aplica o Prettier
 ```
 
@@ -70,7 +71,9 @@ src/
   test/          setup do Vitest e fixtures
 content/fichas/  fichas de cada projeto (local, fora do git)
 public/projects/ mídia de cada projeto
-vercel.json      rewrite de SPA para index.html
+scripts/         prerender.ts (grava o HTML de cada rota e o sitemap.xml)
+src/entry-server.tsx  render(url) e lista de rotas da pré-renderização
+vercel.json      headers e o 404 de cada idioma
 ```
 
 ## Idiomas
@@ -93,5 +96,11 @@ vercel.json      rewrite de SPA para index.html
 
 ## Deploy
 
-Vercel, plano gratuito. O `vercel.json` reescreve todas as rotas para `index.html`, para que
-`/projetos/:slug` funcione ao recarregar ou abrir um link direto.
+Vercel, plano gratuito. O `npm run build` faz três passos: o build do cliente, um build SSR de
+`src/entry-server.tsx` e `scripts/prerender.ts`, que grava `dist/projetos/<slug>/index.html`,
+`dist/en/projects/<slug>/index.html`, as duas homes, os dois 404 e o `sitemap.xml`. No navegador,
+`main.tsx` hidrata esse HTML (no `npm run dev` o React monta do zero).
+
+A Vercel serve o arquivo da rota; endereço sem arquivo recebe o 404 do idioma (`/en/...` →
+`en/404.html`, o resto → `404.html`), marcado `noindex`. Projeto novo em `projects.ts` ganha a página
+automaticamente, e um teste hidrata cada página para garantir que o HTML do build e o React batem.

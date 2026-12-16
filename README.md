@@ -71,6 +71,7 @@ src/
   test/          setup do Vitest e fixtures
 content/fichas/  fichas de cada projeto (local, fora do git)
 public/projects/ mídia de cada projeto
+public/og/       imagem da prévia de link (1200×630), uma por idioma
 scripts/         prerender.ts (grava o HTML de cada rota e o sitemap.xml)
 src/entry-server.tsx  render(url) e lista de rotas da pré-renderização
 vercel.json      headers e o 404 de cada idioma

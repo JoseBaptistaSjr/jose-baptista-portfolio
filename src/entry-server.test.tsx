@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { act } from 'react';
 import { hydrateRoot } from 'react-dom/client';
 import { MemoryRouter } from 'react-router';
@@ -117,5 +119,38 @@ describe('sitemap', () => {
       expect(xml).toContain(`<loc>${siteUrl}/en/projects/${p.slug}</loc>`);
       expect(xml).toContain(`hreflang="pt-BR" href="${siteUrl}/projetos/${p.slug}"`);
     }
+  });
+});
+
+describe('prévia de link (Open Graph)', () => {
+  const meta = (head: string, property: string) =>
+    new RegExp(`<meta property="${property}" content="([^"]*)"`).exec(head)?.[1];
+
+  it.each(routes.filter((r) => r.sitemap).map((r) => [r.url] as const))(
+    '%s tem título, descrição, URL, idioma e imagem absoluta',
+    (url) => {
+      const { head, lang } = render(url);
+      const locale = lang === 'en' ? 'en' : 'pt';
+      expect(meta(head, 'og:title')).toBeTruthy();
+      expect(meta(head, 'og:description')).toBeTruthy();
+      expect(meta(head, 'og:url')).toBe(siteUrl + url);
+      expect(meta(head, 'og:locale')).toBe(locale === 'en' ? 'en_US' : 'pt_BR');
+      expect(meta(head, 'og:image')).toBe(`${siteUrl}/og/og-${locale}.png`);
+      expect(meta(head, 'og:image:alt')).toBeTruthy();
+      expect(head).toContain('<meta name="twitter:card" content="summary_large_image"');
+    },
+  );
+
+  it('a imagem existe em public/og/ com 1200×630', () => {
+    for (const locale of ['pt', 'en']) {
+      const png = readFileSync(resolve('public', `og/og-${locale}.png`));
+      // Cabeçalho IHDR do PNG: largura e altura em big-endian nos bytes 16–23.
+      expect(png.readUInt32BE(16), locale).toBe(1200);
+      expect(png.readUInt32BE(20), locale).toBe(630);
+    }
+  });
+
+  it('o 404 não tem prévia de link', () => {
+    expect(render('/404').head).not.toContain('og:');
   });
 });

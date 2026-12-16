@@ -178,3 +178,19 @@ describe('tradução automática do navegador', () => {
     expect(antes).not.toBeInTheDocument();
   });
 });
+
+describe('Open Graph no navegador', () => {
+  it('a navegação troca as tags da prévia sem duplicar', () => {
+    const slug = projects[0]?.slug ?? '';
+    const pt = renderRoute('/');
+    pt.unmount();
+    renderRoute(`/en/projects/${slug}`);
+    const og = document.head.querySelectorAll('meta[property="og:url"]');
+    expect(og).toHaveLength(1);
+    expect(og[0]).toHaveAttribute('content', `${siteUrl}/en/projects/${slug}`);
+    expect(document.head.querySelector('meta[property="og:image"]')).toHaveAttribute(
+      'content',
+      `${siteUrl}/og/og-en.png`,
+    );
+  });
+});

@@ -21,7 +21,17 @@
   - `vercel.json` com rewrite de SPA; `README.md`.
   - Todos os critérios de aceite da seção 7 da spec cobertos por testes.
 
-### Pré-renderização (2026-12-16, branch `feat/pre-renderizacao`)
+### Open Graph (2026-12-16, branch `feat/open-graph`)
+
+Item 3 da revisão. `npm test` (105 testes), `npm run lint` e `npm run build` passando.
+
+- `og:*` e `twitter:card` no HTML de cada página indexável, gerados junto com canonical e `hreflang`
+  (`src/lib/head.ts`); o 404 não tem prévia.
+- Imagem geral 1200×630 por idioma em `public/og/` (papel pontilhado, nome, cargo na faixa laranja,
+  endereço do site), gerada com Pillow e fontes Noto, fora do repositório. Teste confere as dimensões.
+- Falta, com José: conferir no Post Inspector do LinkedIn depois do deploy.
+
+### Pré-renderização (2026-12-16, PR #4, publicado)
 
 Item 2 da revisão. `npm test` (92 testes), `npm run lint` e `npm run build` passando.
 
@@ -123,7 +133,7 @@ Item 1 da revisão `portfolio-melhorias.pdf`. `npm test` (67 testes), `npm run l
 
 ### Próximos passos
 
-- **Revisão de 15/12 (`portfolio-melhorias.pdf`):** item 3, Open Graph (próximo).
+- **Revisão de 15/12 (`portfolio-melhorias.pdf`):** itens 4 a 9.
 - **Fase 2 (restante):** vídeos de 30–60 s e mídia do Pedidos por Obra, preenchendo `media`.
 - **Fase 3 (restante, com José):** atualizar LinkedIn e currículo com o link.
 - **Fase 4:** demo do Pedidos por Obra no `pedidos-obra-api` (seção 10 da spec) e `links.demo`.

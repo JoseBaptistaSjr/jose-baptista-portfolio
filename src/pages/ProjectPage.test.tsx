@@ -102,7 +102,7 @@ describe('página de projeto', () => {
       renderRoute(`/projetos/${project.slug}`);
       expect(screen.getByRole('heading', { name: 'Galeria' })).toBeInTheDocument();
       for (const m of project.media ?? []) {
-        expect(screen.getByAltText(m.alt)).toHaveAttribute('src', m.src);
+        expect(screen.getByAltText(m.alt.pt)).toHaveAttribute('src', m.src);
       }
     },
   );

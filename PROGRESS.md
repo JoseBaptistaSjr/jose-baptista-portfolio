@@ -21,6 +21,27 @@
   - `vercel.json` com rewrite de SPA; `README.md`.
   - Todos os critérios de aceite da seção 7 da spec cobertos por testes.
 
+### Versão em inglês (2026-12-16, branch `feat/versao-em-ingles`)
+
+Item 1 da revisão `portfolio-melhorias.pdf`. `npm test` (67 testes), `npm run lint` e
+`npm run build` passando.
+
+- Rotas `/en` e `/en/projects/:slug` com o mesmo slug; o português continua em `/` e
+  `/projetos/:slug`. Sem redirecionar pelo idioma do navegador.
+- `src/i18n/ui.ts`: textos fixos da interface tipados (falta de tradução é erro de compilação);
+  `useLocale()` por contexto a partir do `Layout`.
+- Tipo `Localized` (`{ pt, en }`) em tagline, problema, solução, destaques, qualidade, `alt` da mídia,
+  rótulo do repositório e em `profile.role`/`summary`. Glossário no topo de `projects.ts`.
+- Botão PT/EN no cabeçalho para a página equivalente, com `hreflang` e `lang`. No celular o nome
+  some do cabeçalho (fica só o "JB") para caber o botão.
+- `usePageMeta` ajusta `<html lang>`, canonical e `hreflang` (pt-BR, en, x-default); o 404 não tem
+  canonical. Só tem efeito para robôs depois da pré-renderização (item 2).
+- Galeria em inglês com a legenda "the interface is in Portuguese".
+- Tradução automática do Chrome: nomes próprios e stack com `translate="no"`, e a troca de idioma
+  remonta a página (`key` por idioma no `Layout`), para nenhum texto ficar preso no idioma anterior.
+- Falta conferir: tradução revisada por José, visual em 360 px nos dois idiomas, e o resumo do
+  perfil (TODO) antes de fechar a tradução dele.
+
 ### Fase 3 — publicado (2026-12-06)
 
 - Repositório público: https://github.com/JoseBaptistaSjr/jose-baptista-portfolio (spec e fichas
@@ -90,6 +111,8 @@
 
 ### Próximos passos
 
+- **Revisão de 15/12 (`portfolio-melhorias.pdf`):** item 2, pré-renderização (próximo PR), e
+  item 3, Open Graph.
 - **Fase 2 (restante):** vídeos de 30–60 s e mídia do Pedidos por Obra, preenchendo `media`.
 - **Fase 3 (restante, com José):** atualizar LinkedIn e currículo com o link.
 - **Fase 4:** demo do Pedidos por Obra no `pedidos-obra-api` (seção 10 da spec) e `links.demo`.

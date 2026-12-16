@@ -1,12 +1,12 @@
 import type { OpenProject, PrivateProject } from '../types/project';
 
 const base = {
-  tagline: 'Tagline de teste',
+  tagline: { pt: 'Tagline de teste', en: 'Test tagline' },
   status: 'produção' as const,
   stack: ['TypeScript'],
-  problem: 'Problema de teste',
-  solution: 'Solução de teste',
-  highlights: ['Destaque de teste'],
+  problem: { pt: 'Problema de teste', en: 'Test problem' },
+  solution: { pt: 'Solução de teste', en: 'Test solution' },
+  highlights: [{ pt: 'Destaque de teste', en: 'Test highlight' }],
 };
 
 export const privateWithDemo: PrivateProject = {
@@ -31,8 +31,8 @@ export const openWithLinks: OpenProject = {
   visibility: 'open',
   links: {
     repo: [
-      { label: 'API', url: 'https://github.com/exemplo/api' },
-      { label: 'App', url: 'https://github.com/exemplo/app' },
+      { label: { pt: 'API', en: 'API' }, url: 'https://github.com/exemplo/api' },
+      { label: { pt: 'App', en: 'App' }, url: 'https://github.com/exemplo/app' },
     ],
     demo: 'https://aberto.example.com',
   },

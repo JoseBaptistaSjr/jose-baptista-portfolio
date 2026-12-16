@@ -1,7 +1,9 @@
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { locales, type Localized } from '../i18n/ui';
 import type { Project } from '../types/project';
+import { profile } from './profile';
 import { projects, sortProjects } from './projects';
 
 describe('dados dos projetos', () => {
@@ -39,11 +41,51 @@ describe('dados dos projetos', () => {
     }
   });
 
-  it('toda mídia declarada tem alt não vazio', () => {
+  it('toda mídia declarada tem alt não vazio nos dois idiomas', () => {
     for (const p of projects) {
       for (const m of p.media ?? []) {
-        expect(m.alt.trim(), `${p.slug}: ${m.src}`).not.toBe('');
+        for (const locale of locales) {
+          expect(m.alt[locale].trim(), `${p.slug}: ${m.src} (${locale})`).not.toBe('');
+        }
       }
+    }
+  });
+
+  it('todo texto de projeto existe, não vazio, em português e em inglês', () => {
+    for (const p of projects) {
+      const texts: [string, Localized][] = [
+        ['tagline', p.tagline],
+        ['problem', p.problem],
+        ['solution', p.solution],
+        ...p.highlights.map((h, i) => [`highlights[${i}]`, h] as [string, Localized]),
+        ...(p.quality ?? []).map((q, i) => [`quality[${i}]`, q] as [string, Localized]),
+        ...(p.media ?? []).map((m) => [`alt ${m.src}`, m.alt] as [string, Localized]),
+      ];
+      if (p.visibility === 'open') {
+        for (const r of p.links?.repo ?? []) texts.push([`repo ${r.url}`, r.label]);
+      }
+      for (const [field, text] of texts) {
+        for (const locale of locales) {
+          expect(text[locale]?.trim(), `${p.slug}.${field} (${locale})`).toBeTruthy();
+        }
+      }
+    }
+  });
+
+  it('o inglês é de fato outra versão, não uma cópia do português', () => {
+    for (const p of projects) {
+      expect(p.problem.en, p.slug).not.toBe(p.problem.pt);
+      expect(p.solution.en, p.slug).not.toBe(p.solution.pt);
+      p.highlights.forEach((h, i) => expect(h.en, `${p.slug}.highlights[${i}]`).not.toBe(h.pt));
+    }
+  });
+});
+
+describe('perfil', () => {
+  it('tem cargo e resumo nos dois idiomas', () => {
+    for (const locale of locales) {
+      expect(profile.role[locale].trim()).not.toBe('');
+      expect(profile.summary[locale].trim()).not.toBe('');
     }
   });
 });

@@ -1,3 +1,5 @@
+import type { Localized } from '../i18n/ui';
+
 export type ProjectVisibility = 'open' | 'private';
 
 export type ProjectStatus = 'produção' | 'em testes' | 'concluído' | 'em desenvolvimento';
@@ -6,8 +8,8 @@ export interface ProjectMedia {
   type: 'image' | 'video';
   /** Caminho a partir de `public/`, ex.: `/projects/<slug>/painel.png`. */
   src: string;
-  /** Obrigatório e não vazio (verificado em teste). */
-  alt: string;
+  /** Obrigatório e não vazio nos dois idiomas (verificado em teste). */
+  alt: Localized;
   /** Dimensões originais em pixels: evitam saltos no carregamento e definem o layout da galeria. */
   width: number;
   height: number;
@@ -18,26 +20,27 @@ export interface ProjectMedia {
  * por isso `repo` é uma lista com rótulo.
  */
 export interface RepoLink {
-  label: string;
+  label: Localized;
   url: string;
 }
 
 interface ProjectBase {
-  /** Usado na URL `/projetos/:slug`. */
+  /** Usado na URL `/projetos/:slug` e `/en/projects/:slug`. */
   slug: string;
+  /** Nome próprio: não traduz. */
   name: string;
   /** Uma linha; aparece no card. */
-  tagline: string;
+  tagline: Localized;
   status: ProjectStatus;
   stack: string[];
   /** O problema que o projeto resolve. */
-  problem: string;
+  problem: Localized;
   /** O que foi construído. */
-  solution: string;
-  /** Decisões técnicas, incidentes, resultados. */
-  highlights: string[];
+  solution: Localized;
+  /** Decisões técnicas, incidentes, resultados. Cada item com seu par, para a ordem nunca desalinhar. */
+  highlights: Localized[];
   /** Testes, CI, lint etc. */
-  quality?: string[];
+  quality?: Localized[];
   media?: ProjectMedia[];
   /** Aparece primeiro na home. */
   featured?: boolean;

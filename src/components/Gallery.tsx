@@ -1,3 +1,5 @@
+import { useLocale, useUi } from '../i18n/locale';
+import { t } from '../i18n/ui';
 import type { ProjectMedia } from '../types/project';
 import { card } from './styles';
 
@@ -13,40 +15,45 @@ function span({ width, height }: ProjectMedia): string {
 }
 
 export function Gallery({ media }: { media: readonly ProjectMedia[] }) {
+  const locale = useLocale();
+  const text = useUi();
   return (
-    <ul className="grid grid-cols-6 gap-4 sm:gap-6">
-      {media.map((item) => (
-        <li key={item.src} className={`${span(item)} self-start overflow-hidden ${card}`}>
-          {item.type === 'image' ? (
-            <a
-              href={item.src}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="block focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-brand"
-            >
-              <img
+    <>
+      {text.galleryNote && <p className="mb-4 text-muted">{text.galleryNote}</p>}
+      <ul className="grid grid-cols-6 gap-4 sm:gap-6">
+        {media.map((item) => (
+          <li key={item.src} className={`${span(item)} self-start overflow-hidden ${card}`}>
+            {item.type === 'image' ? (
+              <a
+                href={item.src}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-brand"
+              >
+                <img
+                  src={item.src}
+                  alt={t(item.alt, locale)}
+                  width={item.width}
+                  height={item.height}
+                  loading="lazy"
+                  className="h-auto w-full"
+                />
+                <span className="sr-only"> {text.opensFullImage}</span>
+              </a>
+            ) : (
+              <video
                 src={item.src}
-                alt={item.alt}
+                controls
+                preload="metadata"
                 width={item.width}
                 height={item.height}
-                loading="lazy"
+                aria-label={t(item.alt, locale)}
                 className="h-auto w-full"
               />
-              <span className="sr-only"> (abre a imagem em tamanho real em nova aba)</span>
-            </a>
-          ) : (
-            <video
-              src={item.src}
-              controls
-              preload="metadata"
-              width={item.width}
-              height={item.height}
-              aria-label={item.alt}
-              className="h-auto w-full"
-            />
-          )}
-        </li>
-      ))}
-    </ul>
+            )}
+          </li>
+        ))}
+      </ul>
+    </>
   );
 }
